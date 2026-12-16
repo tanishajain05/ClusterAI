@@ -14,7 +14,7 @@ export const imageAnalyzer =async (state) => {
 
         const messages = [
             new SystemMessage(
-                `You are CortexAI image analyzer Agent.
+                `You are ClusterAI image analyzer Agent.
 
 Rules:
 

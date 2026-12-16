@@ -1,9 +1,21 @@
-import Redis from "ioredis"
 
-const redis=new Redis(process.env.REDIS_URL)
+import "dotenv/config";
+import Redis from "ioredis";
 
-redis.on("connect",()=>{
-    console.log("redis connected")
-})
+const redisUrl = process.env.REDIS_URL;
 
-export default redis
+if (!redisUrl) {
+    throw new Error("REDIS_URL is missing. Check your auth service .env file.");
+}
+
+const redis = new Redis(redisUrl);
+
+redis.on("connect", () => {
+    console.log("Redis connected successfully");
+});
+
+redis.on("error", (error) => {
+    console.error("Redis connection error:", error.message);
+});
+
+export default redis;
